@@ -1,11 +1,21 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ImageLightbox from "@/components/ImageLightbox";
 import ArticleActionBar from "@/components/ArticleActionBar";
+import { supabase } from "@/lib/supabase"; // <-- Added this import
 
 export default function ArticleViewer({ article, galleryImages, readTime }: any) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState({ url: '', alt: '' });
+
+  // THIS IS THE FIX FOR THE VIEW COUNTER
+  useEffect(() => {
+    if (article?.id) {
+      supabase.rpc('increment_view', { article_id: article.id }).then(({ error }) => {
+        if (error) console.log("Error counting view:", error);
+      });
+    }
+  }, [article.id]);
 
   const openLightbox = (url: string, alt: string) => {
     setLightboxImage({ url, alt });
@@ -14,17 +24,18 @@ export default function ArticleViewer({ article, galleryImages, readTime }: any)
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         .article-content .empty-line { min-height: 1.5em; display: block; }
         .article-content p:empty { display: block; min-height: 1.5em; }
         .article-content p { margin-top: 1em; margin-bottom: 1em; }
       `}} />
 
-      <ImageLightbox 
-        isOpen={lightboxOpen} 
-        imageUrl={lightboxImage.url} 
-        altText={lightboxImage.alt} 
-        onClose={() => setLightboxOpen(false)} 
+      <ImageLightbox
+        isOpen={lightboxOpen}
+        imageUrl={lightboxImage.url}
+        altText={lightboxImage.alt}
+        onClose={() => setLightboxOpen(false)}
       />
 
       <article className="bg-white p-6 md:p-10 rounded shadow-sm w-full overflow-hidden">
@@ -40,10 +51,9 @@ export default function ArticleViewer({ article, galleryImages, readTime }: any)
           <span>•</span>
           <span className="flex items-center gap-1">👁️ {article.views || 0} views</span>
         </div>
-        
-        {/* Main Image - Changed to show full image without cropping */}
+
         {article.image_url && (
-          <div 
+          <div
             className="w-full bg-black rounded mb-6 overflow-hidden relative cursor-pointer group"
             onClick={() => openLightbox(article.image_url, article.title)}
           >
@@ -53,16 +63,16 @@ export default function ArticleViewer({ article, galleryImages, readTime }: any)
             </div>
           </div>
         )}
-        
-        <div 
-          className="article-content text-gray-700 leading-relaxed w-full text-left" 
-          style={{ hyphens: 'none', wordBreak: 'break-word', overflowWrap: 'break-word' }} 
-          dangerouslySetInnerHTML={{ 
+
+        <div
+          className="article-content text-gray-700 leading-relaxed w-full text-left"
+          style={{ hyphens: 'none', wordBreak: 'break-word', overflowWrap: 'break-word' }}
+          dangerouslySetInnerHTML={{
             __html: (article.content || '')
               .replace(/&shy;|\u00AD/g, '')
               .replace(/&nbsp;/g, ' ')
               .replace(/<iframe/g, '<iframe class="w-full aspect-video rounded mb-4"')
-          }} 
+          }}
         />
 
         {galleryImages && galleryImages.length > 0 && (
@@ -70,8 +80,8 @@ export default function ArticleViewer({ article, galleryImages, readTime }: any)
             <h3 className="font-bold text-xl text-gray-800 mb-4">Photo Gallery</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {galleryImages.map((img: any) => (
-                <div 
-                  key={img.id} 
+                <div
+                  key={img.id}
                   className="relative h-48 md:h-64 rounded overflow-hidden bg-gray-100 shadow-sm cursor-pointer group"
                   onClick={() => openLightbox(img.image_url, 'Gallery image')}
                 >

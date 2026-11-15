@@ -7,17 +7,15 @@ import ReportStoryButton from "@/components/ReportStoryButton";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
+    if (!id || isNaN(Number(id))) return { title: "Kosofe Inside Out" };
+
     const { data: article } = await supabase.from('articles').select('title, excerpt, image_url, category').eq('id', id).single();
 
     if (!article) {
         return {
             title: "Kosofe Inside Out",
             description: "News that shape our community.",
-            openGraph: {
-                title: "Kosofe Inside Out",
-                description: "Read the latest news from Kosofe.",
-                images: ['/img/kio-og-image.jpg']
-            }
+            openGraph: { title: "Kosofe Inside Out", description: "Read the latest news from Kosofe.", images: ['/img/kio-og-image.jpg'] }
         };
     }
 
@@ -31,14 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
             description: article.excerpt || "Read the latest news from Kosofe.",
             url: `https://kosofeinsideout.com/articles/${id}`,
             siteName: "Kosofe Inside Out",
-            images: [
-                {
-                    url: imageUrl,
-                    width: 1200,
-                    height: 630,
-                    alt: article.title,
-                },
-            ],
+            images: [{ url: imageUrl, width: 1200, height: 630, alt: article.title }],
             type: "article",
             publishedTime: new Date().toISOString(),
             section: article.category || "News",
@@ -56,6 +47,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function ArticlePage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
+
+    // THIS FIXES THE 22P02 BOT CRASHES
+    if (!id || isNaN(Number(id))) notFound();
+
     const { data: article } = await supabase.from('articles').select('*').eq('id', id).single();
     if (!article) notFound();
 
@@ -65,7 +60,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
         .eq('article_id', id)
         .order('created_at', { ascending: true });
 
-    // Calculate Read Time
     const rawContent = article.content || '';
     const noHtml = rawContent.replace(/<[^>]*>?/gm, '');
     const noEntities = noHtml.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -76,18 +70,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
     return (
         <div>
             <ArticleViewer article={article} galleryImages={galleryImages} readTime={readTime} />
-
-            {/* --- GOOGLE ADSENSE (Native in-article) --- */}
-            <div className="max-w-3xl mx-auto px-4 mt-4 mb-4">
-                <AdSense />
-            </div>
-
-            {/* --- CUSTOM IN-ARTICLE AD (If You Have One) --- */}
-            <div className="max-w-3xl mx-auto px-4 mb-4">
-                <AdSlot placement="in_article" />
-            </div>
-
-            {/* --- Report & Earn Banner --- */}
+            <div className="max-w-3xl mx-auto px-4 mt-4 mb-4"><AdSense /></div>
+            <div className="max-w-3xl mx-auto px-4 mb-4"><AdSlot placement="in_article" /></div>
             <ReportStoryButton />
         </div>
     );
