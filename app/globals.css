@@ -26,18 +26,17 @@ body {
   color: #111;
 }
 
-@keyframes scroll-left {
+@keyframes scroll-right {
   0% {
-    transform: translateX(100%);
+    transform: translateX(0);
   }
-
   100% {
-    transform: translateX(-100%);
+    transform: translateX(100%);
   }
 }
 
 .animate-ticker {
-  animation: scroll-left 70s linear infinite;
+  animation: scroll-right 80s linear infinite;
 }
 
 /* Disable Text Selection & Right Click */
@@ -61,43 +60,4 @@ body {
   /* IE and Edge */
   scrollbar-width: none;
   /* Firefox */
-}
-
-/* Hide scrollbar for Chrome, Safari and Opera */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Hide scrollbar for IE, Edge and Firefox */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
-/* Breaking News Ticker Animation */
-@keyframes scroll-left {
-  0% {
-    transform: translateX(100%);
-  }
-
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-/* Breaking News Ticker Animation (Horizontal Scroll) */
-@keyframes scroll-left {
-  0% {
-    transform: translateX(100%);
-  }
-
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-.animate-ticker {
-  animation: scroll-left 40s linear infinite;
 }
