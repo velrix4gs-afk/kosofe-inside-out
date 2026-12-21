@@ -1,15 +1,16 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const PUBLISHER_ID = "ca-pub-1724869420464430";
-const AD_SLOT_ID = "8074139518";
+const PUBLISHER_ID = "ca-pub-6800852746478554";
+// Manual ad units must be created in this publisher’s AdSense account.
+const AD_SLOT_ID = process.env.NEXT_PUBLIC_ADSENSE_SLOT_ID?.trim();
 
 export default function AdSense() {
     const adRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         // ONLY run on the real production domain (not localhost, not IPs, not previews)
-        if (typeof window === 'undefined') return;
+        if (!AD_SLOT_ID || typeof window === 'undefined') return;
         if (!window.location.hostname.includes('kosofeinsideout.com')) {
             return;
         }
@@ -26,6 +27,8 @@ export default function AdSense() {
             // Silently ignore — known Google script quirk
         }
     }, []);
+
+    if (!AD_SLOT_ID) return null;
 
     return (
         <div ref={adRef} className="w-full bg-white flex justify-center items-center py-4 border-b">
