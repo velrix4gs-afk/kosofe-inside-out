@@ -24,12 +24,8 @@ export default function Header() {
         "Marketplace",
         "Obituaries",
         "Opinion",
-        "Photo Gallery",
-        "Podcasts",
         "Public Notices",
         "Technology",
-        "Videos",
-        "Week in Review"
     ];
 
     return (
@@ -47,8 +43,8 @@ export default function Header() {
                         </div>
                     </div>
                     <div className="flex items-center gap-4 text-gray-400">
-                        <a href="#" className="hover:text-white">About Us</a>
-                        <a href="#" className="hover:text-white">Contact Us</a>
+                        <Link href="/about" className="hover:text-white">About Us</Link>
+                        <Link href="/contact" className="hover:text-white">Contact Us</Link>
                         <Link href="/search" className="bg-gray-800 text-white px-3 py-1.5 rounded-full text-xs flex items-center gap-1 hover:bg-gray-700 transition">
                             <span className="font-bold">🔍</span> <span className="hidden sm:inline">Search</span>
                         </Link>
@@ -114,12 +110,8 @@ export default function Header() {
                             if (link === 'Contact') href = '/contact';
                             if (link === 'Public Notices') href = '/notices';
                             if (link === 'Opinion') href = '/categories/opinion';
-                            if (link === 'Week in Review') href = '/week-in-review';
                             if (link === 'Lifestyle') href = '/categories/lifestyle';
-                            if (link === 'Photo Gallery') href = '/gallery';
-                            if (link === 'Videos') href = '/videos';
                             if (link === 'Events') href = '/events';
-                            if (link === 'Podcasts') href = '/podcasts';
                             if (link === 'Obituaries') href = '/obituaries';
                             if (link === 'Archives') href = '/archives';
                             if (link === 'Emergency') href = '/emergency';

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function AboutPage() {
     return (
@@ -19,6 +19,14 @@ export default function AboutPage() {
                         <li><strong>Integrity:</strong> We adhere strictly to journalistic ethics and verification.</li>
                     </ul>
                 </div>
+                <section aria-labelledby="original-reporting" className="mt-8 border-t pt-6">
+                    <h2 id="original-reporting" className="text-xl font-bold text-gray-900">Our reporting in practice</h2>
+                    <ul className="mt-3 space-y-3">
+                        <li><Link href="/articles/1876" className="font-semibold text-[#a0152e] underline">What KIO found on four Ogudu Ori-Oke streets</Link>: Our reporter checked conditions on the ground and compared them with Lagos State’s budget records.</li>
+                        <li><Link href="/articles/2203" className="font-semibold text-[#a0152e] underline">What Lagos told KIO about the Ounje Eko card complaint</Link>: We obtained a written response from the commissioner and identified the payment question that remained unanswered.</li>
+                        <li><Link href="/articles/2188" className="font-semibold text-[#a0152e] underline">How to cross at the new China Town footbridge</Link>: We reported where the bridge lands and what the ramps mean for people who cannot use the stairs.</li>
+                    </ul>
+                </section>
             </div>
         </div>
     );
