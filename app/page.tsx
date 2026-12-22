@@ -108,7 +108,7 @@ export default async function Home() {
             <div className="flex-1 overflow-hidden whitespace-nowrap">
               <div className="animate-ticker inline-block">
                 {breakingNews && breakingNews.length > 0
-                  ? breakingNews.map((b) => `📰 ${b.message}`).join('   •   ')
+                  ? breakingNews.map((b) => `📰 ${b.message}`).join('   •   ') + '   •   ' + breakingNews.map((b) => `📰 ${b.message}`).join('   •   ')
                   : "No breaking news at the moment."
                 }
               </div>

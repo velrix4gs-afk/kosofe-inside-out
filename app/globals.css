@@ -26,17 +26,17 @@ body {
   color: #111;
 }
 
-@keyframes scroll-right {
+@keyframes scroll {
   0% {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(100%);
+    transform: translateX(-50%);
   }
 }
 
 .animate-ticker {
-  animation: scroll-right 80s linear infinite;
+  animation: scroll 80s linear infinite;
 }
 
 /* Disable Text Selection & Right Click */
